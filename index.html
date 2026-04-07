@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Registration Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+      padding: 24px;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      white-space: pre-wrap;
+    }
+
+    .error-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: #b91c1c;
+    }
+
+    .success {
+      color: #166534;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .examples {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+    }
+
+    .examples h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .example-item {
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Register New User</h1>
+
+    <form id="registrationForm" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" />
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" />
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="result" id="resultBox">Submit the form to validate input.</div>
+
+    <div class="examples" id="examplesBox">
+      <h2>Example Validation Results</h2>
+    </div>
+  </div>
+
+  <script>
+    function validateForm(data) {
+      var errors = [];
+
+      // Name: must not be empty
+      if (!data.name || data.name.trim() === "") {
+        errors.push("Name is required.");
+      }
+
+      // Email: basic standard email format check
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!data.email || !emailPattern.test(data.email)) {
+        errors.push("Email format is invalid.");
+      }
+
+      // Password: minimum 8 chars and at least one number
+      if (!data.password || data.password.length < 8) {
+        errors.push("Password must be at least 8 characters long.");
+      }
+      if (!/\d/.test(data.password || "")) {
+        errors.push("Password must contain at least one number.");
+      }
+
+      // Confirm password: exact match
+      if (data.confirmPassword !== data.password) {
+        errors.push("Confirm password must match password exactly.");
+      }
+
+      return {
+        valid: errors.length === 0,
+        errors: errors
+      };
+    }
+
+    var form = document.getElementById("registrationForm");
+    var resultBox = document.getElementById("resultBox");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var formData = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        confirmPassword: document.getElementById("confirmPassword").value
+      };
+
+      var result = validateForm(formData);
+
+      if (result.valid) {
+        resultBox.innerHTML = "<div class='success'>Form is valid. Registration can continue.</div>";
+      } else {
+        var listItems = result.errors.map(function (error) {
+          return "<li>" + error + "</li>";
+        }).join("");
+
+        resultBox.innerHTML = "<strong>Form has errors:</strong><ul class='error-list'>" + listItems + "</ul>";
+      }
+    });
+
+    // Example calls (different outcomes)
+    var exampleData1 = {
+      name: "Alex Johnson",
+      email: "alex@example.com",
+      password: "abc12345",
+      confirmPassword: "abc12345"
+    };
+
+    var exampleData2 = {
+      name: "",
+      email: "invalid-email",
+      password: "short",
+      confirmPassword: "different"
+    };
+
+    var exampleData3 = {
+      name: "Maria",
+      email: "maria@site.net",
+      password: "mypassword9",
+      confirmPassword: "mypassword8"
+    };
+
+    var example1 = validateForm(exampleData1);
+    var example2 = validateForm(exampleData2);
+    var example3 = validateForm(exampleData3);
+
+    console.log("Example 1 (valid):", example1);
+    console.log("Example 2 (multiple errors):", example2);
+    console.log("Example 3 (confirm password mismatch):", example3);
+
+    var examplesBox = document.getElementById("examplesBox");
+    examplesBox.innerHTML +=
+      "<div class='example-item'><strong>Example 1 (valid registration fill):</strong><pre>" + JSON.stringify(exampleData1, null, 2) + "</pre><div>Validation outcome: valid</div></div>" +
+      "<div class='example-item'><strong>Example 2 (multiple issues fill):</strong><pre>" + JSON.stringify(exampleData2, null, 2) + "</pre><div>Validation outcome: invalid</div></div>" +
+      "<div class='example-item'><strong>Example 3 (password mismatch fill):</strong><pre>" + JSON.stringify(exampleData3, null, 2) + "</pre><div>Validation outcome: invalid</div></div>";
+  </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Listing</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding: 24px;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .sidebar {
+      width: 250px;
+      min-width: 250px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .sidebar h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .sidebar p {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .main-content {
+      flex: 1;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .image-placeholder {
+      width: 100%;
+      height: 140px;
+      background: #d1d5db;
+      border-radius: 8px;
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .add-to-cart {
+      margin-top: auto;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .add-to-cart:hover {
+      background: var(--accent-hover);
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <h2>Filters</h2>
+      <p>Category: All</p>
+      <p>Price Range: Any</p>
+      <p>Brand: Any</p>
+      <p>Rating: 4★ &amp; up</p>
+      <p>Availability: In stock</p>
+    </aside>
+
+    <main class="main-content">
+      <section class="product-grid">
+        <article class="product-card">
+          <div class="image-placeholder" aria-label="Wireless Mouse image placeholder"></div>
+          <h3 class="product-name">Wireless Mouse</h3>
+          <p class="price">$24.99</p>
+          <button class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card">
+          <div class="image-placeholder" aria-label="Mechanical Keyboard image placeholder"></div>
+          <h3 class="product-name">Mechanical Keyboard</h3>
+          <p class="price">$79.00</p>
+          <button class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card">
+          <div class="image-placeholder" aria-label="Noise-Canceling Headphones image placeholder"></div>
+          <h3 class="product-name">Noise-Canceling Headphones</h3>
+          <p class="price">$129.50</p>
+          <button class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card">
+          <div class="image-placeholder" aria-label="Portable Bluetooth Speaker image placeholder"></div>
+          <h3 class="product-name">Portable Bluetooth Speaker</h3>
+          <p class="price">$49.95</p>
+          <button class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card">
+          <div class="image-placeholder" aria-label="Smart Fitness Watch image placeholder"></div>
+          <h3 class="product-name">Smart Fitness Watch</h3>
+          <p class="price">$159.99</p>
+          <button class="add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="product-card">
+          <div class="image-placeholder" aria-label="USB-C Charging Hub image placeholder"></div>
+          <h3 class="product-name">USB-C Charging Hub</h3>
+          <p class="price">$34.25</p>
+          <button class="add-to-cart">Add to cart</button>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -195,26 +195,30 @@
     });
 
     // Example calls (different outcomes)
-    var example1 = validateForm({
+    var exampleData1 = {
       name: "Alex Johnson",
       email: "alex@example.com",
       password: "abc12345",
       confirmPassword: "abc12345"
-    });
+    };
 
-    var example2 = validateForm({
+    var exampleData2 = {
       name: "",
       email: "invalid-email",
       password: "short",
       confirmPassword: "different"
-    });
+    };
 
-    var example3 = validateForm({
+    var exampleData3 = {
       name: "Maria",
       email: "maria@site.net",
       password: "mypassword9",
       confirmPassword: "mypassword8"
-    });
+    };
+
+    var example1 = validateForm(exampleData1);
+    var example2 = validateForm(exampleData2);
+    var example3 = validateForm(exampleData3);
 
     console.log("Example 1 (valid):", example1);
     console.log("Example 2 (multiple errors):", example2);
@@ -222,9 +226,9 @@
 
     var examplesBox = document.getElementById("examplesBox");
     examplesBox.innerHTML +=
-      "<div class='example-item'><strong>Example 1 (valid):</strong><pre>" + JSON.stringify(example1, null, 2) + "</pre></div>" +
-      "<div class='example-item'><strong>Example 2 (multiple errors):</strong><pre>" + JSON.stringify(example2, null, 2) + "</pre></div>" +
-      "<div class='example-item'><strong>Example 3 (confirm password mismatch):</strong><pre>" + JSON.stringify(example3, null, 2) + "</pre></div>";
+      "<div class='example-item'><strong>Example 1 (valid registration fill):</strong><pre>" + JSON.stringify(exampleData1, null, 2) + "</pre><div>Validation outcome: valid</div></div>" +
+      "<div class='example-item'><strong>Example 2 (multiple issues fill):</strong><pre>" + JSON.stringify(exampleData2, null, 2) + "</pre><div>Validation outcome: invalid</div></div>" +
+      "<div class='example-item'><strong>Example 3 (password mismatch fill):</strong><pre>" + JSON.stringify(exampleData3, null, 2) + "</pre><div>Validation outcome: invalid</div></div>";
   </script>
 </body>
 </html>

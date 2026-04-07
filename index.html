@@ -80,6 +80,23 @@
       font-weight: 600;
       margin-top: 10px;
     }
+
+    .examples {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+    }
+
+    .examples h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .example-item {
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
@@ -111,6 +128,10 @@
     </form>
 
     <div class="result" id="resultBox">Submit the form to validate input.</div>
+
+    <div class="examples" id="examplesBox">
+      <h2>Example Validation Results</h2>
+    </div>
   </div>
 
   <script>
@@ -174,35 +195,36 @@
     });
 
     // Example calls (different outcomes)
-    console.log(
-      "Example 1 (valid):",
-      validateForm({
-        name: "Alex Johnson",
-        email: "alex@example.com",
-        password: "abc12345",
-        confirmPassword: "abc12345"
-      })
-    );
+    var example1 = validateForm({
+      name: "Alex Johnson",
+      email: "alex@example.com",
+      password: "abc12345",
+      confirmPassword: "abc12345"
+    });
 
-    console.log(
-      "Example 2 (multiple errors):",
-      validateForm({
-        name: "",
-        email: "invalid-email",
-        password: "short",
-        confirmPassword: "different"
-      })
-    );
+    var example2 = validateForm({
+      name: "",
+      email: "invalid-email",
+      password: "short",
+      confirmPassword: "different"
+    });
 
-    console.log(
-      "Example 3 (confirm password mismatch):",
-      validateForm({
-        name: "Maria",
-        email: "maria@site.net",
-        password: "mypassword9",
-        confirmPassword: "mypassword8"
-      })
-    );
+    var example3 = validateForm({
+      name: "Maria",
+      email: "maria@site.net",
+      password: "mypassword9",
+      confirmPassword: "mypassword8"
+    });
+
+    console.log("Example 1 (valid):", example1);
+    console.log("Example 2 (multiple errors):", example2);
+    console.log("Example 3 (confirm password mismatch):", example3);
+
+    var examplesBox = document.getElementById("examplesBox");
+    examplesBox.innerHTML +=
+      "<div class='example-item'><strong>Example 1 (valid):</strong><pre>" + JSON.stringify(example1, null, 2) + "</pre></div>" +
+      "<div class='example-item'><strong>Example 2 (multiple errors):</strong><pre>" + JSON.stringify(example2, null, 2) + "</pre></div>" +
+      "<div class='example-item'><strong>Example 3 (confirm password mismatch):</strong><pre>" + JSON.stringify(example3, null, 2) + "</pre></div>";
   </script>
 </body>
 </html>
